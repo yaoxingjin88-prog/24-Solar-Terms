@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --text-title: #ffffff;
+  --text-body: #e2e8f0;
+  --text-muted: #a8a29e;
+  --box-bg: rgba(255, 255, 255, 0.05);
+  --box-hover-bg: rgba(255, 255, 255, 0.1);
+  --chat-bg: rgba(10, 15, 26, 0.7);
+  --input-bg: rgba(255, 255, 255, 0.05);
+
+  --spring-glow: 0 0 25px rgba(133, 227, 179, 0.6);
+  --summer-glow: 0 0 25px rgba(63, 178, 193, 0.6);
+  --autumn-glow: 0 0 25px rgba(243, 156, 18, 0.6);
+  --winter-glow: 0 0 25px rgba(149, 165, 166, 0.6);
+
+  --active-glow: var(--spring-glow);
+  --active-color: #85e3b3;
+  --active-bg: #05070a;
+
+  --panel-bg: rgba(10, 15, 26, 0.7);
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --panel-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8), inset 0 0 12px rgba(255, 255, 255, 0.03);
+}
+
+:root.theme-light {
+  --text-title: #1c1917;
+  --text-body: #44403c;
+  --text-muted: #78716c;
+  --box-bg: rgba(0, 0, 0, 0.03);
+  --box-hover-bg: rgba(0, 0, 0, 0.06);
+  --chat-bg: rgba(255, 255, 255, 0.85);
+  --input-bg: rgba(0, 0, 0, 0.02);
+
+  --spring-glow: 0 0 25px rgba(46, 125, 50, 0.3);
+  --summer-glow: 0 0 25px rgba(0, 96, 100, 0.3);
+  --autumn-glow: 0 0 25px rgba(216, 67, 21, 0.3);
+  --winter-glow: 0 0 25px rgba(55, 71, 79, 0.3);
+
+  --active-color: #2e7d32;
+  --active-bg: #faf9f6;
+
+  --panel-bg: rgba(255, 255, 255, 0.8);
+  --panel-border: rgba(0, 0, 0, 0.06);
+  --panel-shadow: 0 8px 32px 0 rgba(139, 133, 125, 0.08), inset 0 0 12px rgba(255, 255, 255, 0.5);
+}
+
+body {
+  font-family: 'Noto Serif SC', serif;
+  background-color: var(--active-bg);
+  color: var(--text-body);
+  overflow-x: hidden;
+  transition: background-color 1.5s ease, color 0.5s ease;
+}
+
+.font-calligraphy {
+  font-family: 'Ma Shan Zheng', cursive;
+}
+
+.font-playfair {
+  font-family: 'Playfair Display', serif;
+}
+
+.hologram-panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--panel-border);
+  box-shadow: var(--panel-shadow);
+  transition: background 1s ease, border 1s ease, box-shadow 1s ease;
+}
+
+.neon-border {
+  position: relative;
+  overflow: hidden;
+}
+
+.neon-border::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(transparent, transparent, var(--active-color), transparent);
+  animation: rotate-border 6s linear infinite;
+  z-index: 0;
+}
+
+.neon-border-inner {
+  position: relative;
+  z-index: 1;
+  background: var(--panel-bg);
+  transition: background 1s ease;
+}
+
+@keyframes rotate-border {
+  100% { transform: rotate(360deg); }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.ring-hover {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ring-hover:hover {
+  box-shadow: var(--active-glow);
+  transform: scale(1.02);
+}
+
+@keyframes inkDrop {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(20);
+    opacity: 0;
+  }
+}
+
+.ink-ripple {
+  animation: inkDrop 2.5s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+/* 内核描边墨圈：慢一拍扩散，营造笔触落点的双环水墨感 */
+@keyframes inkRing {
+  0% {
+    transform: scale(0.2);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(8);
+    opacity: 0;
+  }
+}
+
+.ink-ripple-core {
+  background: transparent !important;
+  border-width: 2px;
+  border-style: solid;
+  animation: inkRing 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 全局微交互：按钮按下时轻微回弹，统一"点下去"的反馈。
+   排除靠 transform 定位的轮盘节气项（.wheel-item / .strip-item），避免破坏其布局。 */
+button:not(.wheel-item):not(.strip-item):active {
+  transform: scale(0.95);
+  transition: transform 0.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.season-btn-active {
+  color: var(--text-title) !important;
+  background-color: var(--box-hover-bg) !important;
+  border: 1px solid var(--active-color) !important;
+  box-shadow: var(--active-glow);
+  text-shadow: 0 0 8px var(--active-color);
+}
+
+.alert-btn-confirm {
+  background: var(--active-color);
+  color: var(--active-bg);
+}
+
+.text-theme-title { color: var(--text-title); transition: color 0.5s ease; }
+.text-theme-body { color: var(--text-body); transition: color 0.5s ease; }
+.text-theme-muted { color: var(--text-muted); transition: color 0.5s ease; }
+.bg-theme-box { background-color: var(--box-bg); transition: background-color 0.5s ease; }
+.bg-theme-box-hover:hover { background-color: var(--box-hover-bg) !important; }
+.border-theme { border-color: var(--panel-border) !important; transition: border-color 0.5s ease; }
+.bg-theme-chat { background-color: var(--chat-bg); transition: background-color 0.5s ease; }
